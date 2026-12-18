@@ -1,0 +1,1052 @@
+/* =========================================================
+   My Resource Hub — Ultra-Fast 2027 Stylesheet
+   Zero Idle Paint • Pure GPU Hover & Scroll Transitions • Native Custom Cursor
+   ========================================================= */
+
+:root {
+  --bg: #070d1f;
+  --bg-accent:
+    radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(circle at 86% 12%, rgba(129, 140, 248, 0.14), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 42%);
+  --surface: #111b33;
+  --surface-strong: #131f3b;
+  --surface-hover: #1a2847;
+  --surface-subtle: #0d1529;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(56, 189, 248, 0.42);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #38bdf8;
+  --secondary: #818cf8;
+  --tertiary: #c084fc;
+  --accent-emerald: #34d399;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --shadow: 0 12px 28px -14px rgba(2, 6, 23, 0.72);
+  --shadow-hover: 0 20px 36px -14px rgba(2, 6, 23, 0.85);
+  --radius: 16px;
+  --radius-sm: 11px;
+
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bounce-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 12.5 L13.5 14.5 L11 22 Z' fill='%2338bdf8' stroke='%23050816' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M6.2 5.4 L17.6 11.8 L12.3 13.2 L10.6 18.6 Z' fill='%23ffffff'/%3E%3C/svg%3E") 4 3, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10' fill='rgba(56,189,248,0.18)' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='3.5' fill='%23c084fc' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E") 14 14, pointer;
+}
+
+[data-theme="light"] {
+  --bg: #eef2ff;
+  --bg-accent:
+    radial-gradient(circle at 14% 8%, rgba(14, 165, 233, 0.13), transparent 38%),
+    radial-gradient(circle at 86% 12%, rgba(99, 102, 241, 0.11), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 42%);
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-hover: #f1f5f9;
+  --surface-subtle: #f8fafc;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-hover: rgba(2, 132, 199, 0.42);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #0284c7;
+  --secondary: #6366f1;
+  --tertiary: #a855f7;
+  --primary-soft: rgba(2, 132, 199, 0.12);
+  --shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16);
+  --shadow-hover: 0 18px 34px -14px rgba(15, 23, 42, 0.22);
+
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3 L21 12.5 L13.5 14.5 L11 22 Z' fill='%230284c7' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M6.4 5.6 L17.4 11.8 L12.3 13.2 L10.7 18.4 Z' fill='%230f172a'/%3E%3C/svg%3E") 4 3, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10' fill='rgba(2,132,199,0.16)' stroke='%230284c7' stroke-width='1.8'/%3E%3Ccircle cx='14' cy='14' r='3.5' fill='%236366f1' stroke='%23ffffff' stroke-width='1.3'/%3E%3C/svg%3E") 14 14, pointer;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg);
+  background-image: var(--bg-accent);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  cursor: var(--cursor-default);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Native Hardware-Accelerated Custom Cursor Types */
+a,
+button,
+[role="tab"],
+.filter-pill,
+.pinned-chip,
+.copy-btn,
+.icon-btn,
+.reset-btn,
+.scroll-top-btn,
+.clear-btn,
+.brand-logo {
+  cursor: var(--cursor-pointer);
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
+/* =========================================================
+   Top Scroll Progress Bar (100% GPU scaleX)
+   ========================================================= */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--tertiary));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* =========================================================
+   App Shell & Fast Staggered Entrance (No Blur Filters)
+   ========================================================= */
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 20px 80px;
+}
+
+.animate-enter {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: heroReveal 0.45s var(--spring-ease) var(--enter-delay, 0ms) forwards;
+}
+
+/* =========================================================
+   Sticky Topbar (Fast Solid Surface — No Backdrop Blur Lag)
+   ========================================================= */
+.topbar {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background: transparent;
+  flex-wrap: wrap;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.topbar.is-scrolled {
+  background: var(--surface-strong);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1 55%, #a855f7);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.5);
+  flex-shrink: 0;
+  transition: transform 0.28s var(--bounce-ease), box-shadow 0.25s ease;
+}
+
+.brand-logo:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 12px 26px -6px rgba(56, 189, 248, 0.7);
+}
+
+.brand-svg {
+  transition: transform 0.4s var(--bounce-ease);
+}
+
+.brand-logo:hover .brand-svg {
+  transform: rotate(90deg);
+}
+
+.logo-sq {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s var(--bounce-ease);
+}
+
+.brand-logo:hover .sq-1 { transform: translate(-1px, -1px); }
+.brand-logo:hover .sq-2 { transform: translate(1px, -1px); }
+.brand-logo:hover .sq-3 { transform: translate(1px, 1px); }
+.brand-logo:hover .sq-4 { transform: translate(-1px, 1px); }
+
+.brand-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  background: linear-gradient(110deg, var(--text) 20%, var(--primary) 65%, var(--tertiary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.count-pill {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: transform 0.22s var(--bounce-ease);
+}
+
+.count-pill.is-popping {
+  animation: pillPop 0.35s var(--bounce-ease);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.22s var(--bounce-ease), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.theme-icon-glyph {
+  display: inline-block;
+  transition: transform 0.35s var(--bounce-ease);
+}
+
+.icon-btn:hover .theme-icon-glyph {
+  transform: rotate(22deg) scale(1.12);
+}
+
+.icon-btn.is-spinning .theme-icon-glyph {
+  animation: themeSpin 0.45s var(--bounce-ease);
+}
+
+/* =========================================================
+   Search Bar & Sliding Filter Pills
+   ========================================================= */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s var(--spring-ease);
+}
+
+.search-wrap:hover {
+  border-color: var(--border-hover);
+}
+
+.search-wrap:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow);
+  transform: translateY(-1px);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.2s ease, transform 0.25s var(--bounce-ease);
+}
+
+.search-wrap:focus-within .search-icon {
+  color: var(--primary);
+  transform: scale(1.1);
+}
+
+#searchInput {
+  width: 100%;
+  padding: 14px 48px 14px 46px;
+  font-size: 0.96rem;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+#searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.kbd-hint {
+  position: absolute;
+  right: 14px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-family: Consolas, monospace;
+  color: var(--text-muted);
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid var(--border);
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.search-wrap:focus-within .kbd-hint,
+.search-wrap.has-value .kbd-hint {
+  opacity: 0;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.22s var(--bounce-ease);
+}
+
+.clear-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  transform: rotate(90deg);
+}
+
+/* Filter Bar with Sliding Active Pill */
+.filter-bar {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.filter-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 4px 14px -3px rgba(56, 189, 248, 0.5);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.32s var(--bounce-ease),
+    width 0.32s var(--bounce-ease),
+    height 0.32s var(--bounce-ease),
+    opacity 0.2s ease;
+}
+
+.filter-pill {
+  position: relative;
+  z-index: 1;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease, transform 0.2s var(--bounce-ease), background-color 0.2s ease;
+}
+
+.filter-pill:hover:not(.active) {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.12);
+  transform: translateY(-1px);
+}
+
+.filter-pill.active {
+  color: #ffffff;
+}
+
+/* =========================================================
+   Pinned Quick Access Chips (Hover Sheen Sweep)
+   ========================================================= */
+.pinned-section {
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-hover), transparent 80%);
+}
+
+.pinned-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pinned-chip {
+  --chip-accent: #38bdf8;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: transform 0.24s var(--bounce-ease), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+/* Hover-only Sheen Sweep */
+.pinned-chip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s var(--spring-ease);
+  pointer-events: none;
+}
+
+.pinned-chip:hover::before {
+  left: 145%;
+}
+
+.pinned-chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--chip-accent);
+  background: var(--surface-hover);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+.pinned-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pinned-arrow {
+  font-size: 0.8rem;
+  opacity: 0.5;
+  transition: transform 0.24s var(--bounce-ease), opacity 0.2s ease, color 0.2s ease;
+}
+
+.pinned-chip:hover .pinned-arrow {
+  opacity: 1;
+  color: var(--chip-accent);
+  transform: translate(3px, -2px);
+}
+
+/* =========================================================
+   Category Cards Grid (Fast GPU Lift & Clean Accent Glow)
+   ========================================================= */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.category-card {
+  --card-accent: #38bdf8;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.28s var(--spring-ease), border-color 0.22s ease, box-shadow 0.28s ease;
+}
+
+/* Scroll Reveal (Transform + Opacity Only — Zero Blur Cost) */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.42s var(--spring-ease) var(--stagger-delay, 0ms),
+    transform 0.42s var(--spring-ease) var(--stagger-delay, 0ms),
+    border-color 0.22s ease,
+    box-shadow 0.28s ease;
+}
+
+.reveal-card.is-visible:hover {
+  transform: translateY(-5px);
+  transition-delay: 0ms;
+  border-color: var(--card-accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.category-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-top: 3px solid var(--card-accent);
+}
+
+.category-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.category-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.04rem;
+  background: rgba(148, 163, 184, 0.12);
+  transition: transform 0.32s var(--bounce-ease);
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.12) rotate(-8deg);
+}
+
+.category-title {
+  font-size: 1.03rem;
+  font-weight: 700;
+}
+
+.category-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--card-accent);
+  background: rgba(148, 163, 184, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: transform 0.26s var(--bounce-ease);
+}
+
+.category-card:hover .category-badge {
+  transform: scale(1.08);
+}
+
+/* =========================================================
+   Link List & Crisp Hover Micro-Animations
+   ========================================================= */
+.link-list {
+  list-style: none;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.link-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  overflow: hidden;
+  opacity: 0;
+  translate: -10px 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.22s var(--bounce-ease);
+}
+
+.category-card.is-visible .link-item {
+  animation: linkCascade 0.35s var(--spring-ease) var(--item-delay, 0ms) forwards;
+}
+
+/* Sliding Left Accent Rail */
+.link-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--card-accent, var(--primary));
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 0.24s var(--bounce-ease), opacity 0.18s ease;
+}
+
+.link-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+  transform: translateX(5px);
+}
+
+.link-item:hover::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.link-anchor {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 10px 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.link-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.link-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.18s ease;
+}
+
+.link-item:hover .link-name {
+  color: var(--card-accent, var(--primary));
+}
+
+.external-icon {
+  color: var(--text-muted);
+  opacity: 0.5;
+  flex-shrink: 0;
+  display: inline-flex;
+  transition: opacity 0.18s ease, color 0.18s ease, transform 0.25s var(--bounce-ease);
+}
+
+.link-item:hover .external-icon {
+  opacity: 1;
+  color: var(--card-accent, var(--primary));
+  transform: translate(2px, -2px);
+}
+
+.link-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.copy-btn {
+  margin-right: 8px;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: opacity 0.18s ease, color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.22s var(--bounce-ease);
+}
+
+.link-item:hover .copy-btn {
+  opacity: 0.95;
+}
+
+.copy-btn:hover {
+  opacity: 1;
+  color: var(--card-accent, var(--primary));
+  background: var(--surface);
+  border-color: var(--border-hover);
+  transform: scale(1.1);
+}
+
+.copy-btn.is-copied {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  animation: copyPop 0.35s var(--bounce-ease);
+}
+
+/* Copy Spark Burst Particle */
+.spark-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9995;
+  animation: sparkFly 0.58s var(--spring-ease) forwards;
+}
+
+/* =========================================================
+   Empty State
+   ========================================================= */
+.empty-state {
+  text-align: center;
+  padding: 58px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: heroReveal 0.35s var(--spring-ease);
+}
+
+.empty-orb {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.empty-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.empty-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.reset-btn {
+  padding: 10px 20px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: transform 0.22s var(--bounce-ease), opacity 0.2s ease;
+}
+
+.reset-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+
+/* =========================================================
+   Floating Back-To-Top Circular Progress Orb
+   ========================================================= */
+.scroll-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--surface-strong);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  z-index: 90;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.8);
+  transition: opacity 0.25s ease, transform 0.3s var(--bounce-ease);
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.scroll-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2.5;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 119.38;
+  stroke-dashoffset: 119.38;
+}
+
+.scroll-top-arrow {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s var(--bounce-ease), color 0.2s ease;
+}
+
+.scroll-top-btn:hover .scroll-top-arrow {
+  transform: translateY(-2px);
+  color: var(--primary);
+}
+
+/* =========================================================
+   Spring Toast Notification
+   ========================================================= */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px) scale(0.92);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-strong);
+  color: var(--text);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  padding: 11px 18px;
+  border-radius: 13px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.24s ease, transform 0.32s var(--bounce-ease);
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent-emerald));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.toast.show .toast-progress {
+  animation: toastTimerBar 2.2s linear forwards;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   Lightweight Event-Only Keyframes (Zero Infinite Loops)
+   ========================================================= */
+@keyframes heroReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes linkCascade {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes pillPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+@keyframes themeSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes copyPop {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sparkFly {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes toastTimerBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* =========================================================
+   Responsive & Reduced Motion
+   ========================================================= */
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 16px 14px 60px;
+  }
+
+  .topbar {
+    top: 8px;
+    padding: 10px 12px;
+  }
+
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-title {
+    font-size: 1.32rem;
+  }
+
+  .filter-bar {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-enter,
+  .reveal-card,
+  .link-item {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}

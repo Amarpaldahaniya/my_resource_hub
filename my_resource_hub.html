@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Resource Hub</title>
+  <link rel="stylesheet" href="my_resource_hub.css" />
+  <script src="my_resource_hub.js" defer></script>
+</head>
+<body>
+  <!-- Scroll Progress Bar (GPU transform scaleX) -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgress" class="scroll-progress-bar"></div>
+  </div>
+
+  <div class="app-shell">
+    <header id="topbar" class="topbar animate-enter" style="--enter-delay: 0ms;">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg class="brand-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect class="logo-sq sq-1" x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect class="logo-sq sq-2" x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect class="logo-sq sq-3" x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect class="logo-sq sq-4" x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">My Resource Hub</h1>
+          <p class="subtitle">Quick launcher for sheets, notes, repos &amp; daily links</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="linkCount" class="count-pill">0 links</span>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle Light / Dark theme" aria-label="Toggle Light or Dark theme">
+          <span id="themeIcon" class="theme-icon-glyph" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="controls animate-enter" style="--enter-delay: 60ms;" aria-label="Search and filter links">
+      <div class="search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search links by name, category, or note... (Press / to focus)"
+          autocomplete="off"
+        />
+        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        <button id="clearSearch" class="clear-btn hidden" type="button" title="Clear search" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div id="categoryFilters" class="filter-bar" role="tablist" aria-label="Filter by category"></div>
+    </section>
+
+    <section id="pinnedSection" class="pinned-section hidden animate-enter" style="--enter-delay: 110ms;" aria-label="Pinned quick links">
+      <div class="section-heading">
+        <h2>
+          <span aria-hidden="true">⭐</span>
+          <span>Pinned Quick Access</span>
+          <span class="heading-line" aria-hidden="true"></span>
+        </h2>
+      </div>
+      <div id="pinnedGrid" class="pinned-grid"></div>
+    </section>
+
+    <main id="hubContainer" class="hub-grid" aria-live="polite"></main>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-orb" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+      </div>
+      <p class="empty-title">No matching links found</p>
+      <p class="empty-desc">Try a different keyword or click "All" to view every resource.</p>
+      <button id="resetFiltersBtn" class="reset-btn" type="button">Reset Search &amp; Filters</button>
+    </div>
+  </div>
+
+  <!-- Floating Back-To-Top Orb -->
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" title="Back to top" aria-label="Scroll back to top">
+    <svg class="scroll-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="ring-track" cx="22" cy="22" r="19"></circle>
+      <circle id="scrollTopProgressCircle" class="ring-fill" cx="22" cy="22" r="19"></circle>
+    </svg>
+    <svg class="scroll-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText" class="toast-text"></span>
+    <span class="toast-progress" aria-hidden="true"></span>
+  </div>
+</body>
+</html>
